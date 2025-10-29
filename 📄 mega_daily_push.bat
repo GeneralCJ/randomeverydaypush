@@ -36,11 +36,14 @@ if !lang! EQU 0 (
 
 set filename=%date%.%ext%
 
-:: Create file if it doesn't exist
+:: Always create or update the file
 if not exist %filename% (
     echo // Daily %langname% snippet for %date% > %filename%
     echo. >> %filename%
     call :InsertSnippet !lang! !choice! >> %filename%
+) else (
+    :: File already exists ? append a random marker to force a change
+    echo // Daily marker %random% >> %filename%
 )
 
 :: Detect current branch
@@ -58,20 +61,20 @@ setlocal EnableDelayedExpansion
 set lang=%1
 set choice=%2
 
-:: ---------- C++ (9 snippets) ----------
+:: ---------- C++ (examples) ----------
 if !lang! EQU 0 (
     if !choice! EQU 0 (echo #include ^<iostream^> & echo int main(){std::cout<<"Hello C++";})
     if !choice! EQU 1 (echo #include ^<iostream^> & echo int main(){for(int i=1;i<=10;i++)std::cout<<i<<" ";})
     if !choice! EQU 2 (echo #include ^<iostream^> & echo int factorial(int n){return n<=1?1:n*factorial(n-1);} & echo int main(){std::cout<<factorial(6);})
     if !choice! EQU 3 (echo #include ^<iostream^> & echo int main(){std::string s="racecar";std::cout<<(s==std::string(s.rbegin(),s.rend())?"Palindrome":"Not");})
-    if !choice! EQU 4 (echo #include ^<iostream^> & echo int main(){int arr[5]={5,3,1,4,2};std::sort(arr,arr+5);for(int i:arr)std::cout<<i<<" ";})
+    if !choice! EQU 4 (echo #include ^<iostream^> & echo #include ^<algorithm^> & echo int main(){int arr[5]={5,3,1,4,2};std::sort(arr,arr+5);for(int i:arr)std::cout<<i<<" ";})
     if !choice! EQU 5 (echo #include ^<iostream^> & echo int main(){for(int i=1;i<=5;i++){for(int j=1;j<=i;j++)std::cout<<"*";std::cout<<std::endl;}})
     if !choice! EQU 6 (echo #include ^<iostream^> & echo int main(){int sum=0;for(int i=1;i<=100;i++)sum+=i;std::cout<<sum;})
-    if !choice! EQU 7 (echo #include ^<iostream^> & echo int main(){std::cout<<"Random: "<<rand()%100;})
+    if !choice! EQU 7 (echo #include ^<iostream^> & echo #include ^<cstdlib^> & echo int main(){srand(time(0));std::cout<<"Random: "<<rand()%100;})
     if !choice! EQU 8 (echo #include ^<iostream^> & echo int main(){std::cout<<"C++ snippet of the day";})
 )
 
-:: ---------- Python (9 snippets) ----------
+:: ---------- Python (examples) ----------
 if !lang! EQU 1 (
     if !choice! EQU 0 (echo print("Hello Python!"))
     if !choice! EQU 1 (echo print(sum(range(1,101))))
@@ -84,7 +87,7 @@ if !lang! EQU 1 (
     if !choice! EQU 8 (echo print("Python snippet of the day"))
 )
 
-:: ---------- JavaScript (8 snippets) ----------
+:: ---------- JavaScript (examples) ----------
 if !lang! EQU 2 (
     if !choice! EQU 0 (echo console.log("Hello JS!");)
     if !choice! EQU 1 (echo let arr=[5,3,8,1];arr.sort((a,b)=^>a-b);console.log(arr);)
@@ -96,7 +99,7 @@ if !lang! EQU 2 (
     if !choice! EQU 7 (echo console.log("JS snippet of the day");)
 )
 
-:: ---------- Java (8 snippets) ----------
+:: ---------- Java (examples) ----------
 if !lang! EQU 3 (
     if !choice! EQU 0 (echo public class Hello{public static void main(String[]a){System.out.println("Hello Java!");}})
     if !choice! EQU 1 (echo public class Sum{public static void main(String[]a){int s=0;for(int i=1;i<=100;i++)s+=i;System.out.println(s);}})
@@ -108,9 +111,9 @@ if !lang! EQU 3 (
     if !choice! EQU 7 (echo public class Daily{public static void main(String[]a){System.out.println("Java snippet of the day");}})
 )
 
-:: ---------- Go (8 snippets) ----------
+:: ---------- Go (examples) ----------
 if !lang! EQU 4 (
     if !choice! EQU 0 (echo package main;import "fmt";func main(){fmt.Println("Hello Go!")})
     if !choice! EQU 1 (echo package main;import "fmt";func main(){sum:=0;for i:=1;i<=100;i++{sum+=i};fmt.Println(sum)})
     if !choice! EQU 2 (echo package main;import "fmt";func fib(n int)int{if n<=1{return n};return fib(n-1)+fib(n-2)};func main(){fmt.Println(fib(10))})
-    if !choice! EQU 3 (echo package main;import "fmt";func main(){s:="level";r:="";for _,c:=range s{r=string(c)+r};if s==r{fmt.Println("
+    if !choice! EQU 3 (echo package main;import "fmt";func main(){s:="level";r:="";for _,c:=
